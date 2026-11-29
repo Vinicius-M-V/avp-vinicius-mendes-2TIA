@@ -1,10 +1,10 @@
 import express from 'express'
 import {
-    atualizarHeroi,
+    editarHeroi,
     buscarHeroiporId,
     deletarHeroi,
     listarHerois,
-    postarHeroi
+    criarHeroi
 } from '../controllers/heroisController.js';
 import autenticar from '../middlewares/autenticar.js';
 
@@ -110,7 +110,7 @@ router.get("/:id", buscarHeroiporId);
  *             example:
  *               erro: Acesso não autorizado. Token ausente ou invalido
  */
-router.post("/", autenticar, postarHeroi);
+router.post("/", autenticar, criarHeroi);
 
 /**
  * @swagger
@@ -169,7 +169,7 @@ router.post("/", autenticar, postarHeroi);
  *             example:
  *               message: Herói não encontrado
  */
-router.patch("/:id", autenticar, atualizarHeroi);
+router.patch("/:id", autenticar, editarHeroi);
 
 /**
  * @swagger

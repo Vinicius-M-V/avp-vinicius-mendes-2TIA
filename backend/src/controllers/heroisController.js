@@ -1,76 +1,96 @@
 import * as heroisModel from "../models/heroisModel.js";
 
 export async function listarHerois(req, res) {
-    const herois = await heroisModel.listarTodos();
-    res.json(herois);
+    try {
+        const herois = await heroisModel.listarTodos();
+        return res.json(herois);
+    } catch (error) {
+        return res.status(500).json({ message: "Erro ao listar heróis" });
+    }
 }
 
 export async function buscarHeroiporId(req, res) {
     const id = Number(req.params.id);
-    const heroi = await heroisModel.buscarPorId(id);
 
-    if (!heroi) {
-        return res.status(404).json({
-            message: "Herói não encontrado"
-        });
+    if (!Number.isInteger(id) || id <= 0) {
+        return res.status(400).json({ message: "ID inválido" });
     }
 
-    res.json(heroi);
+    try {
+        const heroi = await heroisModel.buscarPorId(id);
+
+        if (!heroi) {
+            return res.status(404).json({ message: "Herói não encontrado" });
+        }
+
+        return res.json(heroi);
+    } catch (error) {
+        return res.status(500).json({ message: "Erro ao buscar herói" });
+    }
 }
 
-export async function postarHeroi(req, res) {
+export async function criarHeroi(req, res) {
     const { nome, primeiraAparicao } = req.body;
 
-    const heroi = await heroisModel.criar({
-        nome, primeiraAparicao
-    });
+    if (!nome || !primeiraAparicao) {
+        return res.status(400).json({ message: "Nome e primeira aparição são obrigatórios" });
+    }
 
-    res.status(201).json({
-        mensagem: "Herói cadastrado com sucesso",
-        heroi: novoHerói
-    });
+    try {
+        const heroi = await heroisModel.criar({ nome, primeiraAparicao });
+
+        return res.status(201).json({
+            mensagem: "Herói cadastrado com sucesso",
+            heroi
+        });
+    } catch (error) {
+        return res.status(500).json({ message: "Erro ao cadastrar herói" });
+    }
 }
 
-export async function atualizarHeroi(req, res) {
+export async function editarHeroi(req, res) {
     const id = Number(req.params.id);
-    const { nome, primeiraAparição } = req.body;
+    const { nome, primeiraAparicao } = req.body;
 
-    const heroi = herois.find((heroi) => heroi.id === id);
-
-    if (!heroi) {
-        return res.status(404).json({
-            message: "Herói não encontrado"
-        });
+    if (!Number.isInteger(id) || id <= 0) {
+        return res.status(400).json({ message: "ID inválido" });
     }
 
-    if (nome === undefined && primeiraAparição === undefined) {
-        return res.status(400).json({ message: "Dados inválidos" });
+    if (nome === undefined && primeiraAparicao === undefined) {
+        return res.status(400).json({ message: "Informe ao menos um dado para atualizar" });
     }
 
-    if (nome) {
-        heroi.nome = nome;
-    }
+    try {
+        const heroiExistente = await heroisModel.buscarPorId(id);
 
-    if (primeiraAparição !== undefined) {
-        heroi.primeiraAparição = primeiraAparição;
-    }
+        if (!heroiExistente) {
+            return res.status(404).json({ message: "Herói não encontrado" });
+        }
 
-    res.json(heroi);
+        const heroi = await heroisModel.atualizar(id, { nome, primeiraAparicao });
+        return res.json(heroi);
+    } catch (error) {
+        return res.status(500).json({ message: "Erro ao atualizar herói" });
+    }
 }
 
-export function deletarHeroi(req, res) {
+export async function deletarHeroi(req, res) {
     const id = Number(req.params.id);
-    const heroiExiste = herois.findIndex((heroi) => heroi.id === id);
 
-    if (heroiExiste === -1) {
-        return res.status(404).json({
-            message: "Herói não encontrado"
-        });
+    if (!Number.isInteger(id) || id <= 0) {
+        return res.status(400).json({ message: "ID inválido" });
     }
 
-    herois.splice(heroiExiste, 1);
+    try {
+        const heroiExistente = await heroisModel.buscarPorId(id);
 
-    res.json({
-        message: "Herói removido com sucesso"
-    });
+        if (!heroiExistente) {
+            return res.status(404).json({ message: "Herói não encontrado" });
+        }
+
+        await heroisModel.deletar(id);
+        return res.json({ message: "Herói removido com sucesso" });
+    } catch (error) {
+        return res.status(500).json({ message: "Erro ao remover herói" });
+    }
 }
