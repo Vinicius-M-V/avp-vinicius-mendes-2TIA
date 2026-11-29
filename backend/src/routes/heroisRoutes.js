@@ -25,10 +25,10 @@ const router = express.Router();
  *             example:
  *               - id: 1
  *                 nome: Superman
- *                 primeiraAparição: 1938
+ *                 primeiraAparicao: "1938"
  *               - id: 2
  *                 nome: Batman
- *                 primeiraAparição: 1939
+ *                 primeiraAparicao: "1939"
  */
 router.get("/", listarHerois);
 
@@ -55,7 +55,7 @@ router.get("/", listarHerois);
  *             example:
  *               id: 1
  *               nome: Superman
- *               primeiraAparição: 1938
+ *               primeiraAparicao: "1938"
  *       404:
  *         description: Herói não encontrado.
  *         content:
@@ -85,7 +85,7 @@ router.get("/:id", buscarHeroiporId);
  *               summary: Cadastro de herói
  *               value:
  *                 nome: Aquaman
- *                 primeiraAparição: 1941
+ *                 primeiraAparicao: "1941"
  *     responses:
  *       201:
  *         description: Herói cadastrado com sucesso.
@@ -96,7 +96,7 @@ router.get("/:id", buscarHeroiporId);
  *               heroi:
  *                 id: 31
  *                 nome: Aquaman
- *                 primeiraAparição: 1941
+ *                 primeiraAparicao: "1941"
  *       400:
  *         description: Dados inválidos no corpo da requisição.
  *         content:
@@ -140,7 +140,7 @@ router.post("/", autenticar, criarHeroi);
  *               summary: Atualização parcial
  *               value:
  *                 nome: Batman
- *                 primeiraAparição: 1939
+ *                 primeiraAparicao: "1939"
  *     responses:
  *       200:
  *         description: Herói atualizado com sucesso.
@@ -149,7 +149,7 @@ router.post("/", autenticar, criarHeroi);
  *             example:
  *               id: 1
  *               nome: Batman
- *               primeiraAparição: 1939
+ *               primeiraAparicao: "1939"
  *       400:
  *         description: Dados inválidos no corpo da requisição.
  *         content:

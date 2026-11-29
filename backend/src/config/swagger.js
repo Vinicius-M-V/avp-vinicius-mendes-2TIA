@@ -18,14 +18,13 @@ const swaggerDefinition = {
             bearerAuth: {
                 type: "http",
                 scheme: "bearer",
-                bearerFormat: "JWT",
-                description: "Informe o token no formato: Bearer TOKEN"
+                description: "Informe o token compartilhado no formato: Bearer TOKEN"
             }
         },
         schemas: {
             Heroi: {
                 type: "object",
-                required: ["id", "nome", "primeiraAparição"],
+                required: ["id", "nome", "primeiraAparicao"],
                 properties: {
                     id: {
                         type: "integer",
@@ -35,23 +34,23 @@ const swaggerDefinition = {
                         type: "string",
                         example: "Batman"
                     },
-                    primeiraAparição: {
-                        type: "integer",
-                        example: 1939
+                    primeiraAparicao: {
+                        type: "string",
+                        example: "1939"
                     }
                 }
             },
             HeroiInput: {
                 type: "object",
-                required: ["nome", "primeiraAparição"],
+                required: ["nome", "primeiraAparicao"],
                 properties: {
                     nome: {
                         type: "string",
                         example: "Batman"
                     },
-                    primeiraAparição: {
-                        type: "integer",
-                        example: 1939
+                    primeiraAparicao: {
+                        type: "string",
+                        example: "1939"
                     }
                 }
             },
@@ -62,9 +61,9 @@ const swaggerDefinition = {
                         type: "string",
                         example: "Batman"
                     },
-                    primeiraAparição: {
-                        type: "integer",
-                        example: 1939
+                    primeiraAparicao: {
+                        type: "string",
+                        example: "1939"
                     }
                 }
             },

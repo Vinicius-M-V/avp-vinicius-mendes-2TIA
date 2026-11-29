@@ -1,50 +1,70 @@
 # Catálogo de heróis
 
-Projeto composto por uma API Express em `backend/` e uma interface React com Vite em `frontend/`.
+Projeto com API Express/Prisma em `backend/` e interface React/Vite em `frontend/`.
+O cadastro e o login consultam o banco de dados; as alterações do CRUD usam um
+Bearer token compartilhado, no mesmo estilo do projeto de referência.
 
 ## Backend
 
-1. Abra um terminal na pasta `backend/`.
-2. Instale as dependências:
+1. Abra um terminal na pasta `backend/` e instale as dependências:
 
    ```sh
    npm install
    ```
 
-3. Crie o arquivo `.env` a partir do exemplo e configure a conexão MySQL:
+2. Crie o arquivo de ambiente:
 
-   ```sh
-   copy .env.example .env
+   ```powershell
+   Copy-Item .env.example .env
    ```
 
-   Preencha `DATABASE_URL` com os dados do seu banco. O middleware de autenticação também espera `TOKEN_SECRETO`.
-4. Inicie o servidor:
+   Configure `DATABASE_URL` para o seu MySQL. Mantenha `TOKEN_SECRETO` igual ao
+   valor configurado no frontend. `FRONTEND_URL` deve apontar para
+   `http://localhost:1939`.
+
+3. Aplique as migrations e inicie a API:
 
    ```sh
+   npx prisma migrate deploy
    npm run dev
    ```
 
-A API usa a porta `1938`; a documentação Swagger está em `http://localhost:1938/api-docs`.
+A API usa a porta `1938`; a documentação Swagger está em
+`http://localhost:1938/api-docs`.
 
 ## Frontend
 
-1. Em outro terminal, abra `frontend/`.
-2. Instale as dependências:
+1. Em outro terminal, abra `frontend/` e instale as dependências:
 
    ```sh
    npm install
    ```
 
+2. Crie o arquivo de ambiente:
+
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+
+   Confira que `VITE_TOKEN_SECRETO` é igual ao `TOKEN_SECRETO` do backend.
+   Ajuste `VITE_API_URL` se a API não estiver em `http://localhost:1938`.
 3. Inicie a interface:
 
    ```sh
    npm run dev
    ```
 
-O Vite informa o endereço local da interface no terminal. A tela de demonstração funciona sem iniciar o backend. Para validar a versão de produção, use `npm run build`.
+A interface fica disponível em `http://localhost:1939`. A porta é fixa:
+se estiver ocupada, o Vite informará o conflito. Para validar a versão de produção,
+use `npm run build`.
 
-## Modo de demonstração
+## Autenticação de demonstração
 
-O frontend usa Tailwind CSS e guarda as contas de demonstração, a sessão e os heróis no `localStorage` do navegador. A senha é obrigatória no formulário, mas não é verificada nem armazenada. O cadastro e o CRUD são apenas locais: não chamam a API nem gravam no banco.
-
-Esse modo serve para experimentar a interface, não para autenticação segura. Não use senhas nem dados pessoais reais. O backend não foi alterado.
+- `POST /usuarios/cadastrar` cria uma conta; senhas são armazenadas com bcrypt.
+- `POST /usuarios/login` valida as credenciais e retorna os dados públicos do usuário.
+- `GET /herois` e `GET /herois/:id` são públicos.
+- `POST /herois`, `PATCH /herois/:id` e `DELETE /herois/:id` exigem
+  `Authorization: Bearer <TOKEN_SECRETO>`.
+- O placeholder `to_sem_ideia_do_que_colocar_aqui` é apenas para desenvolvimento.
+  Como o valor `VITE_` é incluído no frontend, esse token é público e não deve
+  ser usado para proteger dados ou sistemas reais.

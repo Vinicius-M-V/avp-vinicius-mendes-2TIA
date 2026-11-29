@@ -1,25 +1,23 @@
-import prisma from '../config/prisma.js';
+import prisma from "../config/prisma.js";
 
 export function criar({ nome, email, senhaHash }) {
-    return prisma.herois.create({
+    return prisma.usuario.create({
         data: {
             nome,
             email,
             senhaHash
         },
-
         select: {
             id: true,
             nome: true,
-            senhaHash: true
+            email: true,
+            created: true
         }
     });
 }
 
 export function buscarPorEmail(email) {
-    return prisma.herois.findUnique({
-        where: {
-            email
-        },
+    return prisma.usuario.findUnique({
+        where: { email }
     });
 }
